@@ -263,8 +263,66 @@
     <div id="sakibareFlash" class="fixed inset-0 pointer-events-none z-40 opacity-0 transition-opacity duration-150 bg-gradient-to-tr from-rose-500/35 via-amber-300/25 to-cyan-400/35"></div>
     <div id="blackoutOverlay" class="fixed inset-0 pointer-events-none z-40 hidden bg-black/95"></div>
 
+    <!-- ログイン・新規登録画面（認証モーダル） -->
+    <section id="authScreen" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center px-4 bg-slate-950/95 backdrop-blur-lg transition-opacity duration-300">
+        <div class="w-full max-w-sm rounded-3xl bg-slate-900/95 border border-cyan-500/40 p-6 shadow-[0_0_50px_rgba(0,210,255,0.2)] font-ui">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">🔮</span>
+                    <span class="font-bold text-sm tracking-wider text-cyan-200">魂の刻印（ログイン）</span>
+                </div>
+                <button id="closeAuthBtn" type="button" class="text-slate-400 hover:text-white text-lg px-2 cursor-pointer">✕</button>
+            </div>
+
+            <!-- ログイン / 新規登録 タブ切替 -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/90 border border-slate-800 mb-4 text-xs">
+                <button id="authTabLogin" type="button" class="py-2 rounded-lg bg-cyan-600/90 text-white font-bold cursor-pointer transition-all">
+                    ログイン
+                </button>
+                <button id="authTabRegister" type="button" class="py-2 rounded-lg text-slate-400 hover:text-slate-200 font-semibold cursor-pointer transition-all">
+                    新規刻印登録
+                </button>
+            </div>
+
+            <form id="authForm" class="space-y-3.5">
+                <div>
+                    <label for="authUsernameInput" class="block text-[11px] text-slate-400 mb-1">挑戦者名（ユーザーID）</label>
+                    <input id="authUsernameInput" type="text" maxlength="16" autocomplete="username" placeholder="例: 運命の旅人" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 focus:border-cyan-400 focus:outline-none text-sm text-slate-100 placeholder-slate-600">
+                </div>
+                <div>
+                    <label for="authPasswordInput" class="block text-[11px] text-slate-400 mb-1">合言葉（パスワード）</label>
+                    <input id="authPasswordInput" type="password" maxlength="32" autocomplete="current-password" placeholder="4文字以上の合言葉" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 focus:border-cyan-400 focus:outline-none text-sm text-slate-100 placeholder-slate-600">
+                </div>
+
+                <!-- エラー・完了メッセージ表示領域（alert不使用） -->
+                <div id="authFeedbackMsg" class="hidden text-xs px-3 py-2 rounded-lg border"></div>
+
+                <button id="authSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm tracking-wider cursor-pointer transition-all shadow-lg">
+                    この魂でログイン
+                </button>
+            </form>
+
+            <div class="mt-4 pt-3 border-t border-slate-800/80 text-center">
+                <button id="guestLoginBtn" type="button" class="text-xs text-slate-400 hover:text-cyan-300 underline underline-offset-4 cursor-pointer transition-colors">
+                    ゲスト（未ログイン）のまま続ける
+                </button>
+            </div>
+        </div>
+    </section>
+
     <!-- ホーム画面（タイトルオーバーレイ） -->
     <section id="homeScreen" class="fixed inset-0 z-30 flex flex-col items-center justify-center px-4 text-center bg-abyss/92 backdrop-blur-md transition-opacity duration-500">
+        <!-- ホーム右上：アカウント状態バー -->
+        <div class="absolute top-4 right-4 z-10 flex items-center gap-2 font-ui text-xs">
+            <div id="homeAccountBadge" class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-slate-300 flex items-center gap-1.5">
+                <span id="homeAccountIcon">👤</span>
+                <span id="homeAccountName" class="font-semibold">ゲスト挑戦者</span>
+            </div>
+            <button id="homeAuthActionBtn" type="button" class="px-3 py-1.5 rounded-xl bg-cyan-950/90 border border-cyan-500/60 hover:border-cyan-300 text-cyan-200 font-bold cursor-pointer transition-colors">
+                ログイン / 登録
+            </button>
+        </div>
+
         <div class="max-w-lg w-full flex flex-col items-center">
             <!-- オリジナルロゴマーク＆タイトルロゴデザイン (SVG) -->
             <div class="relative w-full max-w-[360px] sm:max-w-[420px] mb-4 flex flex-col items-center">
@@ -404,7 +462,7 @@
     <!-- ヘッダー：最小限の数値と操作アイコン -->
     <header class="relative z-10 w-full max-w-5xl mx-auto px-4 pt-3 pb-2">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800/70">
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3">
                 <button id="backToHomeBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700/70 hover:border-cyan-400/60 text-slate-300 hover:text-white transition-colors cursor-pointer text-xs" title="ホーム画面へ戻る">
                     🏠
                 </button>
@@ -420,6 +478,10 @@
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 font-ui text-xs">
+                <button id="headerAccountBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700/70 hover:border-cyan-400/60 text-slate-200 transition-colors cursor-pointer flex items-center gap-1" title="アカウント切替・ログイン">
+                    <span>👤</span>
+                    <span id="headerAccountName" class="max-w-[76px] truncate text-[11px]">ゲスト</span>
+                </button>
                 <div class="px-2.5 py-1 rounded-lg bg-slate-900/75 border border-slate-800/80 text-right">
                     <div class="text-[9px] text-slate-400">最高到達</div>
                     <div class="text-amber-300 font-cinzel font-bold"><span id="bestRecordDisplay">0</span> / 13</div>
@@ -724,22 +786,24 @@
     <script>
         (function () {
             const MAX_STAGE = 13;
-            const STORAGE_KEY = 'gate_1_8192_save_v3';
+            const ACCOUNTS_STORAGE_KEY = 'gate_1_8192_accounts_v1';
+            const SESSION_STORAGE_KEY = 'gate_1_8192_session_v1';
+            const GUEST_STORAGE_KEY = 'gate_1_8192_save_v3';
 
             const STAGE_TITLES = [
                 '第壱の門・始まりの二択',
                 '第弐の門・静寂の分岐',
-                '第参の門・星屑の回廊',
-                '第四の門・霧の境界線',
-                '第五の門・深淵の入口',
-                '第六の門・月影の試練',
-                '第七の門・運命の分水嶺',
-                '第八の門・虚空の祭壇',
-                '第九の門・神域への階',
+                '第参の門・深淵の誘い',
+                '第肆の門・揺らぐ天秤',
+                '第伍の門・星雲の回廊',
+                '第六の門・紫紺の試練',
+                '第漆の門・運命の交差点',
+                '第捌の門・天蓋への階',
+                '第玖の門・神域の入口',
                 '第拾の門・千分の一の奇跡',
-                '第拾壱の門・天蓋の狭間',
-                '第拾弐の門・最終審判前夜',
-                '第拾参の門・1/8192の真理'
+                '第拾壱の門・黄金の聖域',
+                '第拾弐の門・最終試練の前夜',
+                '第拾参の門・1/8192 運命の極致'
             ];
 
             const state = {
@@ -760,42 +824,62 @@
                 nagaraMode: false,
                 nagaraVariant: 0,
                 omikujiCount: 0,
-                lastOmikujiGate: null
+                lastOmikujiGate: null,
+                currentUser: null,
+                authMode: 'login'
             };
 
             const els = {
+                authScreen: document.getElementById('authScreen'),
+                closeAuthBtn: document.getElementById('closeAuthBtn'),
+                authTabLogin: document.getElementById('authTabLogin'),
+                authTabRegister: document.getElementById('authTabRegister'),
+                authForm: document.getElementById('authForm'),
+                authUsernameInput: document.getElementById('authUsernameInput'),
+                authPasswordInput: document.getElementById('authPasswordInput'),
+                authFeedbackMsg: document.getElementById('authFeedbackMsg'),
+                authSubmitBtn: document.getElementById('authSubmitBtn'),
+                guestLoginBtn: document.getElementById('guestLoginBtn'),
+                homeAccountBadge: document.getElementById('homeAccountBadge'),
+                homeAccountIcon: document.getElementById('homeAccountIcon'),
+                homeAccountName: document.getElementById('homeAccountName'),
+                homeAuthActionBtn: document.getElementById('homeAuthActionBtn'),
+                headerAccountBtn: document.getElementById('headerAccountBtn'),
+                headerAccountName: document.getElementById('headerAccountName'),
                 homeScreen: document.getElementById('homeScreen'),
                 homeBestDisplay: document.getElementById('homeBestDisplay'),
                 homeAttemptsDisplay: document.getElementById('homeAttemptsDisplay'),
                 startGameBtn: document.getElementById('startGameBtn'),
+                backToHomeBtn: document.getElementById('backToHomeBtn'),
                 homeOmikujiBtn: document.getElementById('homeOmikujiBtn'),
                 homeStatsBtn: document.getElementById('homeStatsBtn'),
-                backToHomeBtn: document.getElementById('backToHomeBtn'),
-                stepIndicators: document.getElementById('stepIndicators'),
+                mandalaWrapper: document.getElementById('mandalaWrapper'),
+                errorFlash: document.getElementById('errorFlash'),
+                sakibareFlash: document.getElementById('sakibareFlash'),
+                blackoutOverlay: document.getElementById('blackoutOverlay'),
                 probDenominatorDisplay: document.getElementById('probDenominatorDisplay'),
                 bestRecordDisplay: document.getElementById('bestRecordDisplay'),
                 attemptsDisplay: document.getElementById('attemptsDisplay'),
-                mandalaWrapper: document.getElementById('mandalaWrapper'),
+                openSocialModalBtn: document.getElementById('openSocialModalBtn'),
+                soundToggleBtn: document.getElementById('soundToggleBtn'),
+                soundIcon: document.getElementById('soundIcon'),
                 stageHeaderLabel: document.getElementById('stageHeaderLabel'),
+                stepIndicators: document.getElementById('stepIndicators'),
+                mainStageArea: document.getElementById('mainStageArea'),
                 stageNumBadge: document.getElementById('stageNumBadge'),
                 stageTitleDisplay: document.getElementById('stageTitleDisplay'),
                 promptMessageDisplay: document.getElementById('promptMessageDisplay'),
-                mainStageArea: document.getElementById('mainStageArea'),
                 blueGateBtn: document.getElementById('blueGateBtn'),
                 greenGateBtn: document.getElementById('greenGateBtn'),
                 blueOracleBadge: document.getElementById('blueOracleBadge'),
                 greenOracleBadge: document.getElementById('greenOracleBadge'),
-                errorFlash: document.getElementById('errorFlash'),
-                sakibareFlash: document.getElementById('sakibareFlash'),
-                recentHistoryBar: document.getElementById('recentHistoryBar'),
-                soundToggleBtn: document.getElementById('soundToggleBtn'),
-                soundIcon: document.getElementById('soundIcon'),
-                turboToggleBtn: document.getElementById('turboToggleBtn'),
-                sakibareToggleBtn: document.getElementById('sakibareToggleBtn'),
-                nagaraToggleBtn: document.getElementById('nagaraToggleBtn'),
                 nagaraWipeContainer: document.getElementById('nagaraWipeContainer'),
                 nagaraCanvas: document.getElementById('nagaraCanvas'),
                 nagaraModeLabel: document.getElementById('nagaraModeLabel'),
+                recentHistoryBar: document.getElementById('recentHistoryBar'),
+                turboToggleBtn: document.getElementById('turboToggleBtn'),
+                sakibareToggleBtn: document.getElementById('sakibareToggleBtn'),
+                nagaraToggleBtn: document.getElementById('nagaraToggleBtn'),
                 omikujiBtn: document.getElementById('omikujiBtn'),
                 omikujiModal: document.getElementById('omikujiModal'),
                 omikujiDrawCount: document.getElementById('omikujiDrawCount'),
@@ -805,7 +889,6 @@
                 omikujiApplyGateBtn: document.getElementById('omikujiApplyGateBtn'),
                 omikujiRedrawBtn: document.getElementById('omikujiRedrawBtn'),
                 omikujiCloseBtn: document.getElementById('omikujiCloseBtn'),
-                openSocialModalBtn: document.getElementById('openSocialModalBtn'),
                 socialModal: document.getElementById('socialModal'),
                 closeSocialModalBtn: document.getElementById('closeSocialModalBtn'),
                 statModalBest: document.getElementById('statModalBest'),
@@ -820,49 +903,156 @@
                 playAgainBtn: document.getElementById('playAgainBtn')
             };
 
-            // --- ローカルストレージ保存・読込 ---
+            // --- アカウント管理＆ローカルストレージ保存・読込 ---
+            function getAllAccounts() {
+                try {
+                    const raw = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : {};
+                } catch (e) {
+                    return {};
+                }
+            }
+
+            function saveAllAccounts(accounts) {
+                try {
+                    localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(accounts));
+                } catch (e) {}
+            }
+
+            function buildSerializableStats() {
+                return {
+                    bestStage: state.bestStage,
+                    attempts: state.attempts,
+                    totalPicks: state.totalPicks,
+                    totalWins: state.totalWins,
+                    bluePicks: state.bluePicks,
+                    greenPicks: state.greenPicks,
+                    stageReachCounts: state.stageReachCounts,
+                    isMuted: state.isMuted,
+                    turboMode: state.turboMode,
+                    sakibareMode: state.sakibareMode,
+                    nagaraMode: state.nagaraMode,
+                    nagaraVariant: state.nagaraVariant,
+                    omikujiCount: state.omikujiCount
+                };
+            }
+
+            function applyStatsData(data) {
+                state.currentStage = 0;
+                state.bestStage = typeof data?.bestStage === 'number' ? data.bestStage : 0;
+                state.attempts = typeof data?.attempts === 'number' ? Math.max(1, data.attempts) : 1;
+                state.totalPicks = typeof data?.totalPicks === 'number' ? data.totalPicks : 0;
+                state.totalWins = typeof data?.totalWins === 'number' ? data.totalWins : 0;
+                state.bluePicks = typeof data?.bluePicks === 'number' ? data.bluePicks : 0;
+                state.greenPicks = typeof data?.greenPicks === 'number' ? data.greenPicks : 0;
+                state.stageReachCounts = (Array.isArray(data?.stageReachCounts) && data.stageReachCounts.length === MAX_STAGE + 1)
+                    ? data.stageReachCounts
+                    : new Array(MAX_STAGE + 1).fill(0);
+                state.isMuted = typeof data?.isMuted === 'boolean' ? data.isMuted : false;
+                state.turboMode = typeof data?.turboMode === 'boolean' ? data.turboMode : false;
+                state.sakibareMode = typeof data?.sakibareMode === 'boolean' ? data.sakibareMode : true;
+                state.nagaraMode = typeof data?.nagaraMode === 'boolean' ? data.nagaraMode : false;
+                state.nagaraVariant = typeof data?.nagaraVariant === 'number' ? data.nagaraVariant % 4 : 0;
+                state.omikujiCount = typeof data?.omikujiCount === 'number' ? data.omikujiCount : 0;
+                state.recentHistory = [];
+                state.lastOmikujiGate = null;
+            }
+
             function savePersistentData() {
                 try {
-                    const data = {
-                        bestStage: state.bestStage,
-                        attempts: state.attempts,
-                        totalPicks: state.totalPicks,
-                        totalWins: state.totalWins,
-                        bluePicks: state.bluePicks,
-                        greenPicks: state.greenPicks,
-                        stageReachCounts: state.stageReachCounts,
-                        isMuted: state.isMuted,
-                        turboMode: state.turboMode,
-                        sakibareMode: state.sakibareMode,
-                        nagaraMode: state.nagaraMode,
-                        nagaraVariant: state.nagaraVariant,
-                        omikujiCount: state.omikujiCount
-                    };
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                    const stats = buildSerializableStats();
+                    if (state.currentUser) {
+                        const accounts = getAllAccounts();
+                        if (accounts[state.currentUser]) {
+                            accounts[state.currentUser].stats = stats;
+                            saveAllAccounts(accounts);
+                        }
+                    } else {
+                        localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(stats));
+                    }
                 } catch (e) {}
             }
 
             function loadPersistentData() {
                 try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    if (!raw) return;
-                    const data = JSON.parse(raw);
-                    if (typeof data.bestStage === 'number') state.bestStage = data.bestStage;
-                    if (typeof data.attempts === 'number') state.attempts = Math.max(1, data.attempts);
-                    if (typeof data.totalPicks === 'number') state.totalPicks = data.totalPicks;
-                    if (typeof data.totalWins === 'number') state.totalWins = data.totalWins;
-                    if (typeof data.bluePicks === 'number') state.bluePicks = data.bluePicks;
-                    if (typeof data.greenPicks === 'number') state.greenPicks = data.greenPicks;
-                    if (Array.isArray(data.stageReachCounts) && data.stageReachCounts.length === MAX_STAGE + 1) {
-                        state.stageReachCounts = data.stageReachCounts;
+                    const savedUser = localStorage.getItem(SESSION_STORAGE_KEY);
+                    const accounts = getAllAccounts();
+                    if (savedUser && accounts[savedUser]) {
+                        state.currentUser = savedUser;
+                        applyStatsData(accounts[savedUser].stats);
+                        return;
                     }
-                    if (typeof data.isMuted === 'boolean') state.isMuted = data.isMuted;
-                    if (typeof data.turboMode === 'boolean') state.turboMode = data.turboMode;
-                    if (typeof data.sakibareMode === 'boolean') state.sakibareMode = data.sakibareMode;
-                    if (typeof data.nagaraMode === 'boolean') state.nagaraMode = data.nagaraMode;
-                    if (typeof data.nagaraVariant === 'number') state.nagaraVariant = data.nagaraVariant % 4;
-                    if (typeof data.omikujiCount === 'number') state.omikujiCount = data.omikujiCount;
+                    state.currentUser = null;
+                    const rawGuest = localStorage.getItem(GUEST_STORAGE_KEY);
+                    applyStatsData(rawGuest ? JSON.parse(rawGuest) : null);
+                } catch (e) {
+                    state.currentUser = null;
+                    applyStatsData(null);
+                }
+            }
+
+            function updateAccountUI() {
+                if (state.currentUser) {
+                    els.homeAccountIcon.textContent = '👑';
+                    els.homeAccountName.textContent = state.currentUser;
+                    els.homeAccountBadge.className = 'px-3 py-1.5 rounded-xl bg-amber-950/70 border border-amber-500/50 text-amber-200 flex items-center gap-1.5';
+                    els.homeAuthActionBtn.textContent = 'ログアウト';
+                    els.homeAuthActionBtn.className = 'px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-rose-400/60 text-slate-300 hover:text-rose-200 font-semibold cursor-pointer transition-colors';
+                    els.headerAccountName.textContent = state.currentUser;
+                    els.headerAccountBtn.className = 'px-2.5 py-1.5 rounded-lg bg-amber-950/60 border border-amber-500/40 hover:border-amber-300 text-amber-200 transition-colors cursor-pointer flex items-center gap-1';
+                } else {
+                    els.homeAccountIcon.textContent = '👤';
+                    els.homeAccountName.textContent = 'ゲスト挑戦者';
+                    els.homeAccountBadge.className = 'px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-slate-300 flex items-center gap-1.5';
+                    els.homeAuthActionBtn.textContent = 'ログイン / 登録';
+                    els.homeAuthActionBtn.className = 'px-3 py-1.5 rounded-xl bg-cyan-950/90 border border-cyan-500/60 hover:border-cyan-300 text-cyan-200 font-bold cursor-pointer transition-colors';
+                    els.headerAccountName.textContent = 'ゲスト';
+                    els.headerAccountBtn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700/70 hover:border-cyan-400/60 text-slate-200 transition-colors cursor-pointer flex items-center gap-1';
+                }
+            }
+
+            function setAuthMode(mode) {
+                state.authMode = mode;
+                els.authFeedbackMsg.classList.add('hidden');
+                if (mode === 'login') {
+                    els.authTabLogin.className = 'py-2 rounded-lg bg-cyan-600/90 text-white font-bold cursor-pointer transition-all';
+                    els.authTabRegister.className = 'py-2 rounded-lg text-slate-400 hover:text-slate-200 font-semibold cursor-pointer transition-all';
+                    els.authSubmitBtn.textContent = 'この魂でログイン';
+                } else {
+                    els.authTabRegister.className = 'py-2 rounded-lg bg-emerald-600/90 text-white font-bold cursor-pointer transition-all';
+                    els.authTabLogin.className = 'py-2 rounded-lg text-slate-400 hover:text-slate-200 font-semibold cursor-pointer transition-all';
+                    els.authSubmitBtn.textContent = '新しく魂を刻んで開始';
+                }
+            }
+
+            function showAuthFeedback(msg, isError) {
+                els.authFeedbackMsg.textContent = msg;
+                els.authFeedbackMsg.className = isError
+                    ? 'text-xs px-3 py-2 rounded-lg border border-rose-500/50 bg-rose-950/60 text-rose-200'
+                    : 'text-xs px-3 py-2 rounded-lg border border-emerald-500/50 bg-emerald-950/60 text-emerald-200';
+            }
+
+            function openAuthModal(defaultMode = 'login') {
+                setAuthMode(defaultMode);
+                els.authUsernameInput.value = '';
+                els.authPasswordInput.value = '';
+                els.authScreen.classList.remove('hidden');
+            }
+
+            function closeAuthModal() {
+                els.authScreen.classList.add('hidden');
+            }
+
+            function logoutUser() {
+                savePersistentData();
+                state.currentUser = null;
+                try {
+                    localStorage.removeItem(SESSION_STORAGE_KEY);
                 } catch (e) {}
+                loadPersistentData();
+                updateAccountUI();
+                syncToggleButtons();
+                prepareRound();
             }
 
             // --- サウンドエンジン (Web Audio API) ---
@@ -1500,6 +1690,81 @@
 
             // --- コントロール初期化 ---
             function initGameControls() {
+                // ログイン・新規登録コントロール
+                els.homeAuthActionBtn.addEventListener('click', () => {
+                    if (state.currentUser) {
+                        logoutUser();
+                    } else {
+                        openAuthModal('login');
+                    }
+                });
+                els.headerAccountBtn.addEventListener('click', () => {
+                    openAuthModal('login');
+                });
+                els.closeAuthBtn.addEventListener('click', closeAuthModal);
+                els.authTabLogin.addEventListener('click', () => setAuthMode('login'));
+                els.authTabRegister.addEventListener('click', () => setAuthMode('register'));
+                els.guestLoginBtn.addEventListener('click', () => {
+                    if (state.currentUser) {
+                        logoutUser();
+                    }
+                    closeAuthModal();
+                });
+
+                els.authForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const username = els.authUsernameInput.value.trim();
+                    const password = els.authPasswordInput.value;
+
+                    if (username.length < 2) {
+                        showAuthFeedback('挑戦者名は2文字以上で入力してください。', true);
+                        return;
+                    }
+                    if (password.length < 4) {
+                        showAuthFeedback('合言葉は4文字以上で入力してください。', true);
+                        return;
+                    }
+
+                    const accounts = getAllAccounts();
+                    if (state.authMode === 'register') {
+                        if (accounts[username]) {
+                            showAuthFeedback('その挑戦者名は既に刻印されています。別の名前をお選びください。', true);
+                            return;
+                        }
+                        // 新規登録時は現在のゲスト戦績を引き継いでアカウント作成
+                        accounts[username] = {
+                            password: password,
+                            createdAt: Date.now(),
+                            stats: buildSerializableStats()
+                        };
+                        saveAllAccounts(accounts);
+                        state.currentUser = username;
+                        try { localStorage.setItem(SESSION_STORAGE_KEY, username); } catch (err) {}
+                        updateAccountUI();
+                        showAuthFeedback(`「${username}」の魂を刻印しました！`, false);
+                        setTimeout(() => {
+                            closeAuthModal();
+                            updateUI();
+                        }, 550);
+                    } else {
+                        const account = accounts[username];
+                        if (!account || account.password !== password) {
+                            showAuthFeedback('挑戦者名または合言葉が一致しません。', true);
+                            return;
+                        }
+                        state.currentUser = username;
+                        try { localStorage.setItem(SESSION_STORAGE_KEY, username); } catch (err) {}
+                        applyStatsData(account.stats);
+                        updateAccountUI();
+                        syncToggleButtons();
+                        prepareRound();
+                        showAuthFeedback(`おかえりなさい、${username}！`, false);
+                        setTimeout(() => {
+                            closeAuthModal();
+                        }, 500);
+                    }
+                });
+
                 els.startGameBtn.addEventListener('click', () => {
                     audio.ensure();
                     els.homeScreen.classList.add('opacity-0', 'pointer-events-none');
@@ -1529,6 +1794,7 @@
                 // キーボード操作 (←/A で青、→/D で緑)
                 window.addEventListener('keydown', (e) => {
                     if (
+                        !els.authScreen.classList.contains('hidden') ||
                         !els.homeScreen.classList.contains('hidden') ||
                         !els.omikujiModal.classList.contains('hidden') ||
                         !els.socialModal.classList.contains('hidden') ||
@@ -1649,6 +1915,7 @@
 
             // --- 起動処理 ---
             loadPersistentData();
+            updateAccountUI();
             initStepIndicators();
             initParticles();
             initBurstCanvas();
